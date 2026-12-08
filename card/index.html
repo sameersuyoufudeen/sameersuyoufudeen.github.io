@@ -158,7 +158,7 @@ a{color:inherit}
 .welcome.on{display:grid}
 .wcard{width:min(100%,380px);background:linear-gradient(160deg,#111 0%,#050505 100%);border:1px solid #2a2a2a;border-radius:28px;padding:30px 26px;text-align:center;color:#fff;position:relative;overflow:hidden;box-shadow:0 40px 80px -20px rgba(0,0,0,.8)}
 .wcard::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#ef3340 0 10%,#00843d 10% 40%,#fff 40% 70%,#000 70%)}
-.av{width:84px;height:84px;border-radius:50%;margin:8px auto 16px;display:grid;place-items:center;font:700 30px Sora,sans-serif;background:radial-gradient(circle at 35% 30%,#fff,#bdbdb8);color:#000;box-shadow:0 0 0 4px rgba(0,132,61,.5),0 0 40px rgba(0,132,61,.5)}
+.av{width:96px;height:96px;border-radius:50%;margin:8px auto 16px;display:block;object-fit:cover;background:#222;box-shadow:0 0 0 4px rgba(0,132,61,.5),0 0 40px rgba(0,132,61,.5)}
 .wcard h3{font-size:24px;margin-bottom:4px}.wcard .r{color:#3fbf73;font-size:15px;margin:0 0 4px}.wcard .o{color:#a3a3a0;font-size:14px;margin:0 0 22px}
 .wcard .btn{width:100%;justify-content:center;margin-top:10px}
 .wcard .skip{background:none;color:#a3a3a0;font-weight:500}
@@ -166,7 +166,7 @@ a{color:inherit}
 </style>
 <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wT">
  <div class="wcard">
-  <div class="av">SS</div>
+  <img class="av" src="avatar.jpg" alt="Sameer Suyoufudeen" width="84" height="84">
   <h3 id="wT">Sameer Suyoufudeen</h3>
   <p class="r">AI Governance &amp; AI Specialist Teams</p>
   <p class="o">Linnk Group · Dubai</p>
@@ -205,7 +205,7 @@ a{color:inherit}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 {
-const SITE="https://claude.ai/artifact/V5QCFCsDEzU7WFowY6vQgy";
+const SITE="https://sameersuyoufudeen.github.io/card/";
 const ic=p=>`<svg viewBox="0 0 36 36" fill="none" stroke="#ff6b4a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const probs=[
  [ic('<path d="M18 5l11 5v8c0 7-5 11-11 13-6-2-11-6-11-13v-8z"/><path d="M13 18l4 4 7-8"/>'),"No one owns AI governance yet","AI is live across the business but nobody is accountable for policy, risk and oversight. I bring in a governance team that can set it up and run it."],
