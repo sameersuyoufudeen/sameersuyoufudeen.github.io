@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Sameer Suyoufudeen</title>
+<meta name="claude:search" content="A personal portfolio site for a Dubai-based recruiter moving into AI governance consulting, told as a short film across pages: about, a career timeline, projects, vision and contact. Black and gold styling with letterbox cuts between pages as you scroll.">
+<meta name="description" content="Sameer Suyoufudeen, Dubai. AI governance and AI talent consultant: from engineering and self-taught data projects to building AI tools and governing them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@carrot-kpi/switzer-font@0.1.0/latin-300.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@carrot-kpi/switzer-font@0.1.0/latin-400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@carrot-kpi/switzer-font@0.1.0/latin-500.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@carrot-kpi/switzer-font@0.1.0/latin-600.css" rel="stylesheet">
+<link href="site.css" rel="stylesheet">
+</head>
+<body class="page-act" data-prev="journey.html">
+<div class="bar top" aria-hidden="true"></div>
+<div class="bar bot" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Main">
+  <a href="index.html" class="keep">Sameer Suyoufudeen</a>
+  <button class="menubtn" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span class="sr">Menu</span></button>
+  <div class="links" id="navlinks"><a href="about.html">About</a><a href="journey.html">Journey</a><a href="projects.html" aria-current="page">Projects</a><a href="vision.html">Vision</a><a href="contact.html" class="keep">Contact</a></div>
+</nav>
+<main>
+<section id="projects">
+  <div class="stage"><div class="card"><div class="inner">
+    <span class="act">Act three</span>
+    <h2>The Workshop</h2>
+    <span class="years">Things I have built and studied</span>
+  </div></div></div>
+  <div class="body"><div class="wrap">
+    <p class="intro">Three kinds of work: apps I've <em>vibe coded,</em> AI workflows I run every day, and the data projects that started it all.</p>
+
+    <h2 class="sub-h" id="vibe-coding">Vibe coding</h2>
+    <p class="measure">I'm not a software developer, and I don't pretend to be. I build working software by describing what I want to an AI and steering it until it works, what Andrej Karpathy named "vibe coding" in 2025.</p>
+    <p class="measure muted">The vibes stop at the code. What gets built, who it's for, what data it touches and who approves what stays my call, every time. That's where the governance comes in.</p>
+    <article class="build">
+      <div><h3>Candidate assessment platform</h3><span class="kind">Web app, AI-assisted scoring</span></div>
+      <dl>
+        <dt>Built with</dt><dd>GitHub Pages, Google Sheets and Claude</dd>
+        <dt>The problem</dt><dd>CVs that look right on paper were failing in front of hiring managers, wasting their time and mine.</dd>
+        <dt>What I built</dt><dd>A single-link online test covering attention to detail plus a hands-on, role-specific coding task. Results land in a sheet, and AI helps review each candidate's code, giving credit for any approach that works, not just the reference answer.</dd>
+        <dt class="gate">Human in the loop</dt><dd>AI suggests a score, I decide. Only candidates who pass the test and a screening call with me go to the manager.</dd>
+        <dt>Self-audit</dt><dd>The first version collected more candidate data than it needed. Next version: data minimisation, a retention limit and a written scoring rubric.</dd>
+      </dl>
+      <div class="trylinks"><a class="btn main" href="demo/assessment/index.html" target="_blank" rel="noopener">Try the demo</a><a class="btn" href="https://github.com/sameersuyoufudeen/linnk-assessment" target="_blank" rel="noopener">View the code</a></div><p class="trynote">Use the code <b>DM-2026</b>. The demo runs on sample questions and sends nothing anywhere. The live version only accepts codes I issue to candidates, and each works once.</p>
+    </article>
+    <article class="build">
+      <div><h3>ISO 42001 study portal</h3><span class="kind">Web app for my certification prep</span></div>
+      <dl>
+        <dt>Built with</dt><dd>GitHub Pages and Claude</dd>
+        <dt>The problem</dt><dd>I study one to two hours a day around a full-time job, and needed one place for lessons, notes and practice.</dd>
+        <dt>What I built</dt><dd>A self-hosted hub with lessons that pause for notes, mock tests and a syllabus tracker.</dd>
+        <dt class="gate">Human in the loop</dt><dd>Personal use only. It collects no data.</dd>
+      </dl>
+      <div class="trylinks"><a class="btn main" href="https://sameersuyoufudeen.github.io/aigov-study-portal/" target="_blank" rel="noopener">Open the portal</a><a class="btn" href="https://github.com/sameersuyoufudeen/aigov-study-portal" target="_blank" rel="noopener">View the code</a></div><p class="trynote">Open to browse. Signing in only syncs progress between devices, and new sign-ups are switched off.</p>
+    </article>
+    <article class="build">
+      <div><h3>Nexon EV interactive revisit</h3><span class="kind">Data story and dashboard</span></div>
+      <dl>
+        <dt>Built with</dt><dd>Python, JavaScript and Claude</dd>
+        <dt>The problem</dt><dd>My 2021 dashboard drew conclusions the data couldn't support.</dd>
+        <dt>What I built</dt><dd>A nine-slide story and a live dashboard with filters and a heatmap, rebuilt from the raw survey responses. <a href="nexon-ev.html">Open it</a></dd>
+        <dt class="gate">Human in the loop</dt><dd>Emails and dates were stripped before the data left the source, and I checked every figure by hand.</dd>
+      </dl>
+      <div class="trylinks"><a class="btn main" href="nexon-ev.html" target="_blank" rel="noopener">Open the revisit</a></div>
+    </article>
+    <article class="build">
+      <div><h3>Digital business card</h3><span class="kind">One-tap contact page</span></div>
+      <dl>
+        <dt>Built with</dt><dd>HTML and Claude</dd>
+        <dt>The problem</dt><dd>Sharing contact details at events was slow and inconsistent.</dd>
+        <dt>What I built</dt><dd>A single page with my details, a save-contact button and a QR code.</dd>
+        <dt class="gate">Human in the loop</dt><dd>It shows only what I chose to make public.</dd>
+      </dl>
+      <div class="trylinks"><a class="btn main" href="card/" target="_blank" rel="noopener">Open the card</a></div><p class="trynote">The same page I share in person through a QR code.</p>
+    </article>
+    <article class="build meta">
+      <div><h3>This website</h3><span class="kind">The page you're scrolling</span></div>
+      <dl>
+        <dt>Built with</dt><dd>HTML, CSS and JavaScript, written with Claude, hosted on GitHub Pages</dd>
+        <dt>The problem</dt><dd>My 2021 site was built to land a data analyst job, and it still ran on a template with leftover placeholder blocks.</dd>
+        <dt>What I built</dt><dd>A rebuild from scratch with AI: my story told like a short film across six pages, with cinematic cuts between them as you scroll, shipped as static files on GitHub Pages.</dd>
+        <dt class="gate">Human in the loop</dt><dd>I wrote the story and made every call on what goes public. No candidate data, no tracking scripts, and motion turns off for anyone who has reduced motion set.</dd>
+      </dl>
+      <div class="trylinks"><a class="btn main" href="https://github.com/sameersuyoufudeen/sameersuyoufudeen.github.io" target="_blank" rel="noopener">View the code</a></div>
+    </article>
+
+    <h3 class="heading" style="margin-top:88px">How I vibe code, measured against the standards</h3>
+    <p class="measure muted">Vibe coding has a reputation for "accept everything and hope". Here's how my own practice compares with the frameworks I'm training in, including where I'm not there yet. The gaps column is deliberate: governance that only lists strengths isn't governance.</p>
+    <div class="stdwrap"><table class="std"><thead><tr><th>Standard practice</th><th>Where it comes from</th><th>What I do</th><th>Gap I'm closing</th></tr></thead><tbody><tr><td data-l="Standard practice"><b>Know every AI system you run</b></td><td data-l="Where it comes from">ISO/IEC 42001 (AI inventory)</td><td data-l="What I do">My tools live in dedicated Claude Projects and on GitHub, each with one clear purpose, and I now keep a register of all ten.</td><td data-l="Gap I'm closing" class="gap">Reviewing the register on a schedule, not just when I remember</td></tr><tr><td data-l="Standard practice"><b>Minimise and protect data</b></td><td data-l="Where it comes from">ISO/IEC 42001, UAE PDPL, GDPR</td><td data-l="What I do">Personal data is stripped before analysis, and nothing sensitive goes into prompts.</td><td data-l="Gap I'm closing" class="gap">The assessment tool still sits on a personal Google account</td></tr><tr><td data-l="Standard practice"><b>A human approves anything that acts</b></td><td data-l="Where it comes from">NIST AI RMF, EU AI Act (human oversight)</td><td data-l="What I do">Nothing is sent, scored or spent without my yes.</td><td data-l="Gap I'm closing" class="gap">Logging approvals, so there is an audit trail</td></tr><tr><td data-l="Standard practice"><b>Limit what AI agents can do</b></td><td data-l="Where it comes from">OWASP Top 10 for LLM Applications (excessive agency)</td><td data-l="What I do">My agents draft and prepare. They don't send, buy or delete.</td><td data-l="Gap I'm closing" class="nogap">None for now</td></tr><tr><td data-l="Standard practice"><b>Don't trust content the AI reads</b></td><td data-l="Where it comes from">OWASP Top 10 for LLM Applications (prompt injection)</td><td data-l="What I do">Instructions found in web pages and files are treated as data, not commands.</td><td data-l="Gap I'm closing" class="nogap">None for now</td></tr><tr><td data-l="Standard practice"><b>Review and test before release</b></td><td data-l="Where it comes from">NIST Secure Software Development Framework</td><td data-l="What I do">Every build is tested before it goes live: AI checks it for errors, broken links and mobile layout, then I review it myself.</td><td data-l="Gap I'm closing" class="gap">Tests are run by hand each time rather than automated, and there are no security scans yet</td></tr><tr><td data-l="Standard practice"><b>Version control and rollback</b></td><td data-l="Where it comes from">Standard engineering practice</td><td data-l="What I do">Everything lives on GitHub, so any earlier version can be restored.</td><td data-l="Gap I'm closing" class="nogap">None for now</td></tr></tbody></table></div>
+
+    <h3 class="heading" style="margin-top:88px">My own AI inventory</h3>
+    <p class="measure muted">ISO/IEC 42001 starts with knowing every AI system in scope, so I keep a register of mine: what each tool does, the data it touches, who approves its outputs, its risk and the next action. Here's the summary.</p>
+    <div class="stdwrap"><table class="std inv"><thead><tr><th>Tool</th><th>Risk</th><th>Personal data</th><th>Status</th></tr></thead><tbody><tr><td data-l="Tool"><b>Candidate assessment platform</b></td><td data-l="Risk"><span class="pill r-high">High</span></td><td data-l="Personal data">Yes</td><td data-l="Status">Live</td></tr><tr><td data-l="Tool"><b>Per-role screening copilots</b></td><td data-l="Risk"><span class="pill r-high">High</span></td><td data-l="Personal data">Yes</td><td data-l="Status">In use</td></tr><tr><td data-l="Tool"><b>Sourcing and outreach agent</b></td><td data-l="Risk"><span class="pill r-medium">Medium</span></td><td data-l="Personal data">Yes</td><td data-l="Status">In use</td></tr><tr><td data-l="Tool"><b>Discovery engine</b></td><td data-l="Risk"><span class="pill r-medium">Medium</span></td><td data-l="Personal data">Yes</td><td data-l="Status">In use</td></tr><tr><td data-l="Tool"><b>Event meeting workflow</b></td><td data-l="Risk"><span class="pill r-medium">Medium</span></td><td data-l="Personal data">Yes</td><td data-l="Status">In use</td></tr><tr><td data-l="Tool"><b>Nexon EV interactive revisit</b></td><td data-l="Risk"><span class="pill r-low">Low</span></td><td data-l="Personal data">Anonymised</td><td data-l="Status">Live</td></tr><tr><td data-l="Tool"><b>Portfolio website</b></td><td data-l="Risk"><span class="pill r-low">Low</span></td><td data-l="Personal data">No</td><td data-l="Status">Live</td></tr><tr><td data-l="Tool"><b>ISO 42001 study portal</b></td><td data-l="Risk"><span class="pill r-low">Low</span></td><td data-l="Personal data">No</td><td data-l="Status">In use</td></tr><tr><td data-l="Tool"><b>Digital business card</b></td><td data-l="Risk"><span class="pill r-low">Low</span></td><td data-l="Personal data">No</td><td data-l="Status">Live</td></tr><tr><td data-l="Tool"><b>YouTube content pipeline</b></td><td data-l="Risk"><span class="pill r-low">Low</span></td><td data-l="Personal data">No</td><td data-l="Status">In use</td></tr></tbody></table></div>
+
+    <h2 class="sub-h" id="ai-builds" style="margin-top:110px">AI workflows</h2>
+    <p class="measure muted">Agents and copilots I use in my recruitment work. Each one prepares, and a person decides.</p>
+    <article class="build">
+      <div><h3>Sourcing and outreach agent</h3><span class="kind">Computer-use AI workflow</span></div>
+      <dl>
+        <dt>The problem</dt><dd>Finding and messaging the right people takes hours, and automation can easily break platform rules or spam people.</dd>
+        <dt>What I built</dt><dd>An AI agent that searches, shortlists and drafts personalised outreach while working inside my own browser.</dd>
+        <dt class="gate">Human in the loop</dt><dd>Nothing gets sent without my approval, there's a daily send cap, and no paid contact credits are spent without sign-off. It stays within LinkedIn's terms by design.</dd>
+      </dl>
+    </article>
+    <article class="build">
+      <div><h3>Discovery engine</h3><span class="kind">AI project running a sales method</span></div>
+      <dl>
+        <dt>The problem</dt><dd>Our three-phase discovery method took a full day, which left no time for follow-ups.</dd>
+        <dt>What I built</dt><dd>An AI workspace that reads my manager list from the CRM and prepares a tailored brief and opener for each call.</dd>
+        <dt class="gate">Human in the loop</dt><dd>I make every call myself. The AI prepares, I talk.</dd>
+      </dl>
+    </article>
+    <article class="build">
+      <div><h3>Screening copilots</h3><span class="kind">One AI screener per vacancy</span></div>
+      <dl>
+        <dt>The problem</dt><dd>Screening dozens of CVs for specialist roles like threat intelligence or Dynamics 365 consistently is hard when you're not the specialist.</dd>
+        <dt>What I built</dt><dd>A dedicated AI screener per role, loaded with the job spec, plus tailored call guides for each shortlisted candidate.</dd>
+        <dt class="gate">Human in the loop</dt><dd>The AI flags gaps and questions to ask. The shortlist decision stays with me and the hiring manager.</dd>
+      </dl>
+    </article>
+    <article class="build">
+      <div><h3>Event meeting workflow</h3><span class="kind">AI workflow across email and LinkedIn</span></div>
+      <dl>
+        <dt>The problem</dt><dd>Booking meetings at a major tech event means finding the right visiting managers fast.</dd>
+        <dt>What I built</dt><dd>A repeatable workflow that finds relevant attendees and drafts problem-led outreach.</dd>
+        <dt class="gate">Human in the loop</dt><dd>Every message is reviewed and sent by me.</dd>
+      </dl>
+    </article>
+    <p class="also">Also built with AI: pitch decks with a shared design system for AI, deep tech and energy clients, a study portal for my certification prep, and a video pipeline for my YouTube channel that handles cutting, watermarking and scheduling.</p>
+
+    <h2 class="sub-h" id="data-projects" style="margin-top:110px">Data projects</h2>
+    <p class="measure muted">Self-initiated after the Google Data Analytics course in 2021. Nobody asked for these: I picked questions I was curious about and took them from raw data to a finished report.</p>
+    <article class="feature">
+      <img src="nexonev.jpeg" alt="Tata Nexon EV" loading="lazy">
+      <div>
+        <h3>Does fast charging trigger HV errors in the Tata Nexon EV?</h3>
+        <p>Owners were reporting a high-voltage error that could stall the car, and fast chargers were getting the blame. I designed a survey, collected 187 responses from owners across Kerala, and built a dashboard and a written report.</p>
+        <div class="then-now"><b>Revisited in 2026</b>After my MBA in AI and ML I went back to the raw responses. Some of my 2021 conclusions held up, some didn't, and one finding I missed completely turned out to be the strongest signal in the data.</div>
+        <div class="links-row">
+          <a href="nexon-ev.html">Open the interactive revisit</a>
+          <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSVcW7cWTWJx2iNj7ed3Bz58p_e197aEL7tY8NUqmcD0pwsU_sIZwOtF_bypiWiirTX7ACB8hTMCyur/pubhtml?gid=503748644&amp;single=true">Original dashboard</a>
+          <a href="https://sameersuyoufudeen.github.io/Report-Nexon%20EV.pdf">Original report</a>
+        </div>
+      </div>
+    </article>
+
+    <p class="foundations">Also from this time: a bike-share usage analysis for the Google course case study, cleaning and visualising trip data in Excel and R (<a href="https://github.com/sameersuyoufudeen/sameersuyoufudeen-divvy_bike_share/blob/main/divvy_bike_share.Rmd">code</a>, <a href="https://sameersuyoufudeen.github.io/divvy_bike_share.nb.html">notebook</a>). Tools: Excel, Google Sheets, SQL, R, Tableau. Background: an engineering degree.</p>
+  
+  </div></div>
+</section>
+</main>
+<section class="next" data-href="vision.html" aria-label="Next: Vision">
+  <a class="go sr" href="vision.html">Continue to Vision</a>
+</section>
+<footer><div class="wrap">Built by Sameer Suyoufudeen with AI, reviewed by a human. Dubai, 2026.</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexon EV HV errors, revisited | Sameer Suyoufudeen</title>
+<meta name="claude:search" content="An interactive case study revisiting a 2021 survey of electric car owners about high-voltage errors. Readers click through a slide-style story of the findings, then filter a live dashboard by variant, ownership time and charging habits, with donut charts, bar charts and a heatmap. Black and gold styling, with the original dashboard kept for comparison and notes on bias and data fairness.">
+<meta name="description" content="My 2021 self-run survey of Tata Nexon EV owners in Kerala, re-analysed from the raw responses in 2026: what held up, what didn't, and what I missed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@carrot-kpi/switzer-font@0.1.0/latin-300.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@carrot-kpi/switzer-font@0.1.0/latin-400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@carrot-kpi/switzer-font@0.1.0/latin-500.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@carrot-kpi/switzer-font@0.1.0/latin-600.css" rel="stylesheet">
+<link href="site.css" rel="stylesheet">
+<style>
+:root{--panel:#0C0B09;--c1:#B38A2C;--c2:#4C8FD1;--c3:#C96B5E;--c4:#9A7FCB;--c0:#6A665E}
+.np{padding-top:96px}
+.np section{padding:72px 0;border-top:1px solid var(--line)}
+.np h1{font-size:clamp(42px,6.6vw,84px);margin-bottom:22px}
+.np h1 em{color:var(--amber)}
+.np .lede{font:italic 400 clamp(21px,2.3vw,27px)/1.4 var(--display);max-width:42ch;margin-bottom:28px}
+.np h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:18px}
+.scope{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;max-width:760px;padding:18px 22px;border:1px solid var(--amber);border-radius:4px;background:rgba(201,162,75,.06);font-size:16px}
+.scope b{color:var(--amber);font-weight:500}
+.scope .tag{font:500 13px var(--body);color:#000;background:var(--amber);border-radius:999px;padding:2px 10px;height:max-content}
+</style>
+</head>
+<body class="page-case" data-home="projects.html">
+<div class="bar top" aria-hidden="true"></div>
+<div class="bar bot" aria-hidden="true"></div>
+<nav class="nav" aria-label="Main">
+  <a href="index.html" class="keep">Sameer Suyoufudeen</a>
+  <button class="menubtn" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span class="sr">Menu</span></button>
+  <div class="links" id="navlinks"><a href="about.html">About</a><a href="journey.html">Journey</a><a href="projects.html" aria-current="page">Projects</a><a href="vision.html">Vision</a><a href="contact.html" class="keep">Contact</a></div>
+</nav>
+
+<main class="np">
+<header class="wrap">
+  <h1>Nexon EV high-voltage errors, <em>revisited</em></h1>
+  <p class="lede">In 2021 I taught myself data analysis by surveying Tata Nexon EV owners. In 2026, after an MBA in AI and ML, I went back to the raw responses. Some of what I said held up. Some didn't. And I missed the strongest signal entirely.</p>
+  <div class="scope"><span class="tag">Correction</span><div><b>Scope: Kerala owners only.</b> The survey was designed for Nexon EV owners in Kerala and shared through Kerala owner communities in August 2021. My original report never said so, and it should have. Every number on this page describes Kerala owners who chose to respond, not Nexon EV owners across India.</div></div>
+</header>
+
+<style>
+.deck{position:relative;margin-top:8px}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:0;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;padding:4px}
+.slide>div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:clamp(22px,4vw,48px);min-height:480px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.slide h3{font-size:clamp(28px,3.4vw,44px);margin-bottom:14px;line-height:1.08}
+.slide p{font-size:17px}
+.slide .k{font:500 14px var(--body);color:var(--amber);margin-bottom:12px;display:block}
+.slide.wide>div{grid-template-columns:1fr}
+@media(max-width:760px){.slide>div{grid-template-columns:1fr;min-height:0}}
+.dctl{display:flex;align-items:center;gap:14px;margin-top:16px}
+.dctl button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--paper);font:500 15px var(--body);padding:0 18px;cursor:pointer}
+.dctl button:hover{border-color:var(--amber);color:var(--gold-hi)}
+.dctl button:disabled{opacity:.35;cursor:default}
+.dctl .count{font:500 15px var(--body);color:var(--steel);font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dots i{width:22px;height:3px;background:var(--line);border-radius:2px;flex:0 1 22px;min-width:6px}
+.dots{min-width:0;flex:1 1 auto;justify-content:flex-end}
+.dots i.on{background:var(--amber)}
+.claims{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.claims li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;background:#141210;border-radius:4px;font-size:15.5px}
+.verdict{font:500 12.5px var(--body);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.v-ok{background:rgba(76,143,209,.18);color:#9cc3ee}.v-part{background:rgba(179,138,44,.2);color:var(--gold-hi)}.v-no{background:rgba(201,107,94,.2);color:#eba79d}.v-miss{background:rgba(154,127,203,.2);color:#cbb9ec}
+.big{font:400 clamp(64px,9vw,120px)/1 var(--display);color:var(--amber)}
+.note{font-size:14px;color:var(--steel)}
+</style>
+<section class="wrap" aria-labelledby="story">
+  <h2 id="story">The story in nine slides</h2>
+  <div class="deck">
+    <div class="slides" id="slides" tabindex="0" aria-label="Findings, use left and right arrow keys"></div>
+    <div class="dctl"><button type="button" id="prev" aria-label="Previous slide">Previous</button><button type="button" id="nextBtn" aria-label="Next slide">Next</button><span class="count" id="count"></span><span class="dots" id="dots" aria-hidden="true"></span></div>
+  </div>
+</section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:8px 0 26px}
+.filters label{display:grid;gap:4px;font:500 13px var(--body);color:var(--steel)}
+.filters select{min-height:44px;font:400 16px var(--body);color:var(--paper);background:#141210;border:1px solid var(--line);border-radius:4px;padding:0 34px 0 12px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--amber) 50%),linear-gradient(135deg,var(--amber) 50%,transparent 50%);background-position:calc(100% - 18px) 19px,calc(100% - 13px) 19px;background-size:5px 5px;background-repeat:no-repeat}
+.filters button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--paper);font:500 15px var(--body);padding:0 18px;cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.kpi b{display:block;font:400 clamp(30px,3.4vw,42px)/1.05 var(--display);color:var(--paper)}
+.kpi span{font-size:14px;color:var(--steel)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px 22px;min-width:0}
+.panel h3{font:500 16px/1.3 var(--body);color:var(--paper);margin:0 0 4px}
+.panel .sub{font-size:13.5px;color:var(--steel);margin:0 0 14px}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}}
+.donut{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
+.donut svg{width:150px;height:150px}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14.5px}
+.legend li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center}
+.legend i{width:12px;height:12px;border-radius:3px}
+.legend b{font-weight:500;font-variant-numeric:tabular-nums}
+@media(max-width:420px){.donut{grid-template-columns:1fr}.donut svg{margin:auto}}
+.bars{display:grid;gap:8px}
+.brow{display:grid;grid-template-columns:110px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px}
+.btrack{position:relative;height:16px}
+.bfill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--c1)}
+.bfill.m{background:var(--c0)}
+.bci{position:absolute;top:50%;height:2px;background:var(--paper);transform:translateY(-50%);opacity:.85}
+.brow .v{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.brow .v small{display:block;font-weight:300;color:var(--steel);font-size:12px}
+.heat{display:grid;grid-template-columns:96px repeat(4,minmax(0,1fr));gap:3px;font-size:13px}
+.heat .h{color:var(--steel);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;padding:4px}
+.heat .h.r{justify-content:flex-start;text-align:left}
+.heat .c{border-radius:3px;min-height:54px;display:grid;place-items:center;text-align:center;line-height:1.15;font-variant-numeric:tabular-nums}
+.heat .c b{font-weight:500;font-size:15px}
+.heat .c small{font-size:11.5px;opacity:.8}
+.heat .c.thin{outline:1px dashed rgba(242,237,227,.25)}
+.scale{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--steel);margin-top:10px}
+.scale i{display:block;width:120px;height:8px;border-radius:2px;background:linear-gradient(90deg,#1A160C,#E2C277)}
+.tip{position:fixed;pointer-events:none;background:#15130F;border:1px solid var(--line);color:var(--paper);font:400 13.5px/1.4 var(--body);padding:8px 12px;border-radius:3px;max-width:260px;z-index:95;opacity:0;transition:opacity .12s}
+[data-tip]{cursor:default}
+</style>
+<section class="wrap" aria-labelledby="dash">
+  <h2 id="dash">Explore the data yourself</h2>
+  <p class="measure muted">Every chart below is drawn live from all 187 responses. Use the dropdowns to slice by car, ownership time or charging habit. Each chart ignores the filter on its own axis, so you always see the full spread.</p>
+  <div class="filters" id="filters"></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid">
+    <div class="panel"><h3>Owners who reported an HV error</h3><p class="sub">Share of responding owners in the current selection</p><div id="d-err"></div></div>
+    <div class="panel"><h3>What happened just before the error</h3><p class="sub">Owners who had an error, by their own account</p><div id="d-when"></div></div>
+    <div class="panel"><h3>Error rate by ownership time</h3><p class="sub">With 95% range. Faded bars have fewer than 10 owners</p><div id="b-tenure"></div></div>
+    <div class="panel"><h3>Error rate by how often owners slow charge</h3><p class="sub">With 95% range</p><div id="b-slow"></div></div>
+    <div class="panel"><h3>Heatmap: ownership time against slow charging</h3><p class="sub">Error rate in each group. Dashed cells have fewer than 5 owners</p><div id="h-map"></div></div>
+    <div class="panel"><h3>Error rate by how often owners fast charge</h3><p class="sub">Most owners rarely fast charge, so the other groups are small</p><div id="b-fast"></div></div>
+    <div class="panel"><h3>How the error was fixed</h3><p class="sub">Owners who had an error</p><div id="d-res"></div></div>
+    <div class="panel"><h3>Charger used before the error</h3><p class="sub">Counts, not failure rates: usage per network is unknown</p><div id="b-eq"></div></div>
+    <div class="panel"><h3>Error rate by variant</h3><p class="sub">With 95% range</p><div id="b-var"></div></div>
+    <div class="panel"><h3>Error rate by stated range</h3><p class="sub">Range the owner reports on a full charge</p><div id="b-range"></div></div>
+  </div>
+</section>
+
+<style>
+.orig{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
+.orig img{width:100%;border:1px solid var(--line);border-radius:3px}
+@media(max-width:820px){.orig{grid-template-columns:1fr}}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.notes div{padding:22px 0;border-top:1px solid var(--line)}
+.notes h3{font-size:24px;margin-bottom:8px}
+.notes p{font-size:16px;color:var(--steel);margin:0}
+@media(max-width:760px){.notes{grid-template-columns:1fr}}
+ol.steps{padding-left:1.2em}
+ol.steps li{margin-bottom:10px}
+</style>
+<section class="wrap" aria-labelledby="orig">
+  <h2 id="orig">The 2021 original</h2>
+  <div class="orig">
+    <img src="nexon-ev-dashboard-2021.jpg" alt="The original 2021 Google Sheets dashboard: pie and bar charts on a bright cyan background covering variants, error share, timing, chargers and fixes." loading="lazy">
+    <div>
+      <p>Kept exactly as it was. I built it in Google Sheets in August 2021, a few weeks after finishing the Google Data Analytics course. It looked impressive, and for a first project it was ambitious.</p>
+      <p class="muted">What changed: I now work from the raw responses rather than pivot-table percentages, show error rates within each group instead of shares of the whole sample, put a range on every rate, and separate what the data shows from what I'd like it to show.</p>
+      <p><a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSVcW7cWTWJx2iNj7ed3Bz58p_e197aEL7tY8NUqmcD0pwsU_sIZwOtF_bypiWiirTX7ACB8hTMCyur/pubhtml?gid=503748644&amp;single=true">Live 2021 dashboard</a> and <a href="https://sameersuyoufudeen.github.io/Report-Nexon%20EV.pdf">original report</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="fair">
+  <h2 id="fair">Data fairness and bias</h2>
+  <p class="measure">The checks I now run on any dataset, and the same ones I'd apply to the data behind an AI system.</p>
+  <div class="notes">
+    <div><h3>Say who the data covers</h3><p>The survey covered Kerala owners only, by design. Leaving that out of the 2021 report let readers assume it spoke for all of India. Scope belongs on the first page, not in the reader's head.</p></div>
+    <div><h3>Who chose to answer?</h3><p>Owners who'd had the error had more reason to respond, so the one-in-three rate is likely higher than it would be across all owners.</p></div>
+    <div><h3>Memory isn't measurement</h3><p>"Right after a fast charge" relies on recall, and a fast charge is easier to remember than a routine overnight charge. Car logs would be far more reliable.</p></div>
+    <div><h3>Look for the hidden third factor</h3><p>Daily chargers probably drive more. Older cars have had more time to fail. A pattern can be real and still have a different cause from the obvious one.</p></div>
+    <div><h3>Be fair to the people you name</h3><p>Calling charger brands "main contributors" from raw counts could hurt a business unfairly. Without usage data per network, I can't rank them, so I don't.</p></div>
+    <div><h3>Check the answers agree</h3><p>Three owners said they'd never had an error, then said they had one after charging. Ten owners with an error left the fix blank. Inconsistent answers are data too, and they belong in the write-up.</p></div>
+    <div><h3>Privacy by design</h3><p>The form collected email addresses it didn't need. For this page I removed emails and dates and published only the answer categories, so no response can be traced to a person.</p></div>
+    <div><h3>Publish the uncertainty</h3><p>Every rate here comes with a 95% range. With 187 responses, a 10-point gap between small groups is often just noise.</p></div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="ai">
+  <h2 id="ai">How AI changed my process, and where it didn't</h2>
+  <div class="measure">
+    <p>I used AI to pull the raw responses, strip personal data, run the cross-tabs and significance tests, and build this page. In 2021 that would have taken me weeks.</p>
+    <p>It also got something wrong. Working only from the published dashboard, my first revisit concluded that the fast charging claim proved nothing, because there was no baseline. Once we had the raw data, the baseline was sitting in a question I'd asked all along: how often owners fast charge. Checking the source beat trusting the summary, whoever wrote it.</p>
+    <p>If I ran the survey again, I'd do it like this:</p>
+  </div>
+  <ol class="steps measure">
+    <li>Ask for distance driven per month and battery software version, so usage and updates can be separated from charging habits.</li>
+    <li>Ask how many fast and slow sessions in the last month, not "rarely" or "daily".</li>
+    <li>Reach owners outside online communities, so happy owners are heard too.</li>
+    <li>Collect no email addresses unless there's a reason, and say so on the form.</li>
+    <li>State the scope (Kerala, August 2021, self-selected) on the first page of the report.</li>
+  </ol>
+</section>
+</main>
+<footer><div class="wrap">Sameer Suyoufudeen. Survey run in August 2021 with Kerala Nexon EV owners, re-analysed in 2026. <a href="projects.html#data-projects">Back to projects</a></div></footer>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+{
+const RAW="1230001045022000204502200020450220003045022000004502210110000220303045032101001000010100411010002045110000004501100020420230002045112120304513200010451020000045001000304503210011430311010001023001104102210000400120003045132000204502000010450211010004032100104502200020450231003105001000004501100000452201213021021000204501100000451210000045012100001512310030051321012001023101300112110001121020002045023000204511100010431220001045122000104502200010451320000045003010204501310010200231000142022000204502300000450110000045000000204500200000450211012001022100000502200010450220301045033000004512210130000211000102022000004511100020451211002105122000004002100010450131002105031100311511200010451311012000031000104511200030450210012043203000104512210011021031002105001000004512210130140231010001032000004020011130330020000045021100312202200010450210000045101010204500201010450120002045032000004013200000450020002045102000104503210030050230001045111030304502300030450211001102102000204501110131010211001000123000304510200000400211011120123101200020200020450210000045013000104502200000450231012000022000004502200020450030002041021100012500200010450030001045112000104012010031050311010000022101001510200020450230002045123101004113100020451020000040012010104512200010451120001045104000304500100000450221111001021000004501300030450010103045022020204502000000440031011040013100204010200020451021213021024100011001100010451030002045021101200302312120310111000102112000104502110030450210003045113000004502110031020221011024032011104112200010451120000045102000004501200010450140002045022000104510200000450020001045002000104500100010450211013105033000004513200020450200000045132101000100200010450300001045021100310102100000451311013030000000204510200030451220000045013000104500200020411011003101101000004503200000451220000045001000104500100000450120001045021000204512110100341321111021";
+const rows=[];for(let i=0;i<RAW.length;i+=10){const c=RAW.slice(i,i+10).split('').map(Number);rows.push({v:c[0],t:c[1],r:c[2],hv:c[3],ff:c[4],af:c[5],sf:c[6],as:c[7],res:c[8],eq:c[9]})}
+const L={v:['XZ+','XZ+ Lux','XM'],t:['1 to 3 months','3 to 6 months','6 to 12 months','1 year or more'],r:['150 to 180 km','180 to 210 km','210 to 240 km','240 to 270 km','Over 270 km'],ff:['Rarely','Twice a week','Thrice a week','Daily'],sf:['Once a week','Twice a week','Thrice a week','Daily'],res:['Restart or software reset','12V terminal disconnect','Hardware replaced','Other','Not answered'],eq:['Tata Power','KSEB/Masstech','Home charger','ANERT/Exicom','Other networks','Not sure'],when:['After a fast charge','After a slow charge','After both','Neither, random']};
+const FL={v:'Variant',t:'Ownership time',ff:'Fast charging',sf:'Slow charging',r:'Stated range'};
+const C=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c0)','#3E3B35'];
+const sel={v:-1,t:-1,ff:-1,sf:-1,r:-1};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const pct=x=>Math.round(x*100)+'%';
+function wilson(k,n){if(!n)return[0,0];const z=1.96,p=k/n,d=1+z*z/n,c=(p+z*z/(2*n))/d,h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return[Math.max(0,c-h),Math.min(1,c+h)]}
+function pick(except){return rows.filter(r=>Object.keys(sel).every(k=>k===except||sel[k]<0||r[k]===sel[k]))}
+const when=r=>r.af&&r.as?2:r.af?0:r.as?1:3;
+
+function donut(parts,labels,cols,total){
+  const R=56,Cc=2*Math.PI*R;let off=0;const sum=parts.reduce((a,b)=>a+b,0)||1;
+  const segs=parts.map((v,i)=>{const len=v/sum*Cc,gap=v&&parts.filter(x=>x).length>1?2:0;const s=`<circle r="${R}" cx="75" cy="75" fill="none" stroke="${cols[i]}" stroke-width="22" stroke-dasharray="${Math.max(0,len-gap)} ${Cc}" stroke-dashoffset="${-off}" transform="rotate(-90 75 75)" data-tip="${esc(labels[i])}: ${v} of ${sum} (${pct(v/sum)})"></circle>`;off+=len;return v?s:''}).join('');
+  const leg=parts.map((v,i)=>`<li data-tip="${esc(labels[i])}: ${v} of ${sum}"><i style="background:${cols[i]}"></i><span>${esc(labels[i])}</span><b>${pct(v/sum)} <small class="muted">(${v})</small></b></li>`).join('');
+  return `<div class="donut"><svg viewBox="0 0 150 150" role="img" aria-label="${esc(labels.map((l,i)=>l+' '+parts[i]).join(', '))}">${segs}<text x="75" y="72" text-anchor="middle" fill="var(--paper)" font-family="Newsreader,serif" font-size="26">${total!=null?total:sum}</text><text x="75" y="92" text-anchor="middle" fill="var(--steel)" font-size="11" font-family="Switzer,sans-serif">owners</text></svg><ul class="legend">${leg}</ul></div>`;
+}
+function rateBars(dim,data,opts){
+  opts=opts||{};const max=opts.max||1;
+  return '<div class="bars">'+L[dim].map((lab,i)=>{const g=data.filter(r=>r[dim]===i),n=g.length,k=g.filter(r=>r.hv).length;if(!n&&opts.skipEmpty)return'';const p=n?k/n:0,[lo,hi]=wilson(k,n);const act=sel[dim]===i;
+    return `<div class="brow" data-tip="${esc(lab)}: ${k} of ${n} owners had an error. 95% range ${pct(lo)} to ${pct(hi)}"><span${act?' style="color:var(--gold-hi)"':''}>${esc(lab)}</span><div class="btrack"><div class="bfill${n<10?' m':''}" style="width:${p/max*100}%"></div>${n?`<div class="bci" style="left:${lo/max*100}%;width:${(hi-lo)/max*100}%"></div>`:''}</div><span class="v">${n?pct(p):'none'}<small>${k} of ${n}</small></span></div>`}).join('')+'</div>';
+}
+function countBars(labels,counts){const m=Math.max(1,...counts);return '<div class="bars">'+labels.map((lab,i)=>`<div class="brow" data-tip="${esc(lab)}: ${counts[i]} owners"><span>${esc(lab)}</span><div class="btrack"><div class="bfill${i===labels.length-1?' m':''}" style="width:${counts[i]/m*100}%"></div></div><span class="v">${counts[i]}</span></div>`).join('')+'</div>'}
+function heat(data){
+  const lerp=(a,b,t)=>Math.round(a+(b-a)*t);const col=p=>`rgb(${lerp(26,226,p)},${lerp(22,194,p)},${lerp(12,119,p)})`;
+  let h='<div class="heat"><span></span>'+L.sf.map(s=>`<span class="h">${esc(s)}</span>`).join('');
+  L.t.forEach((t,ti)=>{h+=`<span class="h r">${esc(t)}</span>`;L.sf.forEach((s,si)=>{const g=data.filter(r=>r.t===ti&&r.sf===si),n=g.length,k=g.filter(r=>r.hv).length,p=n?k/n:0;h+=`<div class="c${n<5?' thin':''}" style="background:${n?col(p):'#121110'};color:${p>.55?'#14110a':'var(--paper)'}" data-tip="${esc(t)}, slow charging ${esc(s.toLowerCase())}: ${k} of ${n} owners had an error">${n?`<span><b>${pct(p)}</b><br><small>${k}/${n}</small></span>`:'<small>none</small>'}</div>`})});
+  return h+'</div><div class="scale">0%<i></i>100%</div>';
+}
+
+/* filters */
+const fbox=document.getElementById('filters');
+fbox.innerHTML=Object.keys(FL).map(k=>`<label>${FL[k]}<select id="f-${k}"><option value="-1">All</option>${L[k].map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('')}</select></label>`).join('')+'<button type="button" id="reset">Reset filters</button>';
+Object.keys(FL).forEach(k=>document.getElementById('f-'+k).addEventListener('change',e=>{sel[k]=+e.target.value;render()}));
+document.getElementById('reset').addEventListener('click',()=>{Object.keys(sel).forEach(k=>{sel[k]=-1;document.getElementById('f-'+k).value='-1'});render()});
+
+function render(){
+  const f=pick(),n=f.length,err=f.filter(r=>r.hv),k=err.length,[lo,hi]=wilson(k,n);
+  const fastOwners=f.filter(r=>r.ff===0).length;
+  document.getElementById('kpis').innerHTML=[
+    [n,'owners in this selection'],
+    [n?pct(k/n):'none',n?`had an HV error (95% range ${pct(lo)} to ${pct(hi)})`:'no owners match'],
+    [k?pct(err.filter(r=>r.af).length/k):'none','of errors followed a fast charge'],
+    [n?pct(fastOwners/n):'none','of owners rarely fast charge']].map(x=>`<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  document.getElementById('d-err').innerHTML=n?donut([k,n-k],['Had an HV error','No error'],[C[0],C[4]]):'<p class="muted">No owners match these filters.</p>';
+  const w=[0,0,0,0];err.forEach(r=>w[when(r)]++);
+  document.getElementById('d-when').innerHTML=k?donut(w,L.when,[C[0],C[1],C[3],C[4]],k):'<p class="muted">No errors in this selection.</p>';
+  document.getElementById('b-tenure').innerHTML=rateBars('t',pick('t'));
+  document.getElementById('b-slow').innerHTML=rateBars('sf',pick('sf'));
+  document.getElementById('b-fast').innerHTML=rateBars('ff',pick('ff'));
+  document.getElementById('b-var').innerHTML=rateBars('v',pick('v'));
+  document.getElementById('b-range').innerHTML=rateBars('r',pick('r'));
+  document.getElementById('h-map').innerHTML=heat(rows.filter(r=>Object.keys(sel).every(x=>x==='t'||x==='sf'||sel[x]<0||r[x]===sel[x])));
+  const rs=[0,0,0,0,0];err.forEach(r=>rs[r.res]++);
+  document.getElementById('d-res').innerHTML=k?donut(rs,L.res,[C[0],C[1],C[2],C[3],C[4]],k):'<p class="muted">No errors in this selection.</p>';
+  const ec=[0,0,0,0,0,0];err.forEach(r=>ec[r.eq]++);
+  document.getElementById('b-eq').innerHTML=k?countBars(L.eq,ec):'<p class="muted">No errors in this selection.</p>';
+}
+
+/* story deck, built from the same data so the numbers always match */
+const all=rows,E=all.filter(r=>r.hv);
+const rate=g=>g.filter(r=>r.hv).length/g.length;
+const daily=all.filter(r=>r.sf===3),notDaily=all.filter(r=>r.sf!==3);
+const wAll=[0,0,0,0];E.forEach(r=>wAll[when(r)]++);
+const ffAll=[0,0,0,0];all.forEach(r=>ffAll[r.ff]++);
+const rsAll=[0,0,0,0,0];E.forEach(r=>rsAll[r.res]++);
+const S=[
+ {k:'The question, August 2021',h:'Were fast chargers stalling Kerala’s Nexon EVs?',p:`<p>Owners were reporting a high-voltage error that could stop the car, and fast chargers were getting the blame. I built a Google Form, shared it in Kerala owner groups and collected ${all.length} responses in two weeks.</p><p class="note">Use the arrows or your keyboard to move through the findings.</p>`,v:`<div><span class="big">${all.length}</span><p class="muted">responses from Kerala owners, mostly between 11 and 25 August 2021</p></div>`},
+ {k:'Then versus now',h:'What I claimed in 2021, checked against the raw data',p:`<p>Two claims held up, one was only partly right, one was wrong, and I missed the biggest pattern altogether.</p>`,v:`<ul class="claims"><li>About a third of owners have had an HV error<span class="verdict v-part">Partly</span></li><li>HV errors are linked to fast charging<span class="verdict v-ok">Holds up</span></li><li>Tata Power and KSEB/Masstech are the main contributors<span class="verdict v-no">Not supported</span></li><li>Errors mostly appear after a year<span class="verdict v-ok">Holds up</span></li><li>Daily slow charging and errors<span class="verdict v-miss">Missed</span></li></ul>`},
+ {k:'Finding 1',h:'One in three responding owners had an error',p:`<p>${E.length} of ${all.length} owners reported at least one HV error. The 95% range is ${pct(wilson(E.length,all.length)[0])} to ${pct(wilson(E.length,all.length)[1])}.</p><p class="muted">Owners with a problem had more reason to fill in the survey, so the true rate across all Kerala owners is probably lower. This is a rate among respondents, not a fleet failure rate.</p>`,v:donut([E.length,all.length-E.length],['Had an HV error','No error'],[C[0],C[4]])},
+ {k:'Finding 2',h:'Risk climbs sharply with ownership time',p:`<p>From ${pct(rate(all.filter(r=>r.t===0)))} in the first three months to ${pct(rate(all.filter(r=>r.t===2)))} at six to twelve months. Owners past six months were nearly three times as likely to report an error.</p><p class="muted">Older cars have simply had more days in which something could go wrong, so this mixes wear with exposure.</p>`,v:rateBars('t',all)},
+ {k:'Finding 3',h:'Fast charging is rare, yet about half of errors followed one',p:`<p>${pct(ffAll[0]/all.length)} of owners said they rarely fast charge, so most charging sessions are slow ones. Even so, ${pct((wAll[0]+wAll[2])/E.length)} of owners with an error said it came right after a fast charge.</p><p class="muted">That over-representation is the real evidence for a fast-charging link. My 2021 report reached the right instinct with weaker evidence. Recall bias still applies: a fast charge is memorable.</p>`,v:donut(wAll,L.when,[C[0],C[1],C[3],C[4]],E.length)},
+ {k:'Finding 4, the one I missed',h:'Owners who slow charge daily reported errors twice as often',p:`<p>${pct(rate(daily))} of daily slow chargers reported an error, against ${pct(rate(notDaily))} of everyone else. The gap holds within every ownership band, and it's very unlikely to be chance (p &lt; 0.001).</p><p class="muted">Daily charging probably signals heavy use rather than a faulty charger, but it's the strongest pattern in the data, and the 2021 report never looked.</p>`,v:heat(all)},
+ {k:'What didn’t matter',h:'Variant and driving style made no clear difference',p:`<p>Error rates for XZ+ and XZ+ Lux overlap almost completely, and only four XM owners answered. Owners with and without errors had near-identical driving, acceleration and braking scores (8.9 vs 8.8 on driving).</p><p class="muted">No evidence here that how people drive causes the error.</p>`,v:rateBars('v',all)},
+ {k:'The fix',h:'Most errors cleared without changing a part',p:`<p>${rsAll[0]} of ${E.length} owners cleared it with a restart or a software reset at the service centre. ${rsAll[2]} needed hardware replaced, including batteries, and ${rsAll[4]} didn't say.</p><p class="muted">That points more towards software or battery management behaviour than to chargers physically damaging cars.</p>`,v:donut(rsAll,L.res,[C[0],C[1],C[2],C[3],C[4]],E.length)},
+ {k:'So, can we conclude anything?',h:'Yes, with care',p:`<p><b>We can say:</b> among Kerala owners who responded in 2021, about a third had an HV error; risk rose with time owned; errors were over-represented after fast charges; daily slow chargers reported errors far more often; and most errors cleared with a restart or reset.</p><p><b>We can’t say:</b> that fast charging causes the error, that any charger brand is at fault, or that these rates apply outside Kerala or to all owners.</p>`,v:`<div><p class="muted">The honest version is less dramatic than my 2021 report, and much more useful: it tells Tata where to look (charging sessions, battery management software, heavy-use cars) without blaming anyone the data can’t support.</p><p><a href="#dash">Explore the dashboard</a></p></div>`}
+];
+const sl=document.getElementById('slides');
+sl.innerHTML=S.map((s,i)=>`<article class="slide" id="slide-${i+1}" aria-roledescription="slide" aria-label="${i+1} of ${S.length}"><div><div><span class="k">${s.k}</span><h3>${s.h}</h3>${s.p}</div><div>${s.v}</div></div></article>`).join('');
+const dots=document.getElementById('dots');dots.innerHTML=S.map(()=>'<i></i>').join('');
+let cur=0;
+function show(i,scroll){cur=Math.max(0,Math.min(S.length-1,i));if(scroll)sl.children[cur].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});document.getElementById('count').textContent=(cur+1)+' / '+S.length;document.getElementById('prev').disabled=cur===0;document.getElementById('nextBtn').disabled=cur===S.length-1;[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur))}
+document.getElementById('prev').addEventListener('click',()=>show(cur-1,true));
+document.getElementById('nextBtn').addEventListener('click',()=>show(cur+1,true));
+sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();show(cur+1,true)}if(e.key==='ArrowLeft'){e.preventDefault();show(cur-1,true)}});
+let st;sl.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>show(Math.round(sl.scrollLeft/sl.clientWidth),false),80)},{passive:true});
+show(0,false);
+render();
+
+/* tooltips */
+const tip=document.getElementById('tip');
+document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.opacity=0;return}tip.textContent=t.getAttribute('data-tip');tip.style.opacity=1;const w=tip.offsetWidth;tip.style.left=Math.min(e.clientX+14,innerWidth-w-12)+'px';tip.style.top=(e.clientY+14)+'px'});
+}
+</script>
+<script src="site.js"></script>
+<script src="back.js"></script>
+</body>
+</html>
